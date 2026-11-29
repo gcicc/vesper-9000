@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vesper-9000</title>
+<meta name="description" content="A parody gothic wedding planner, proprietor Uncle Greg, made for Jessie and Anthony. Not a real business.">
+<meta name="robots" content="noindex">
+<script src="https://gcicc.github.io/family/family-nav.js" data-site="vesper-9000" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;600&family=Karla:wght@400;600&family=UnifrakturMaguntia&display=swap">
+<style>
+/* Layout: a candlelit gothic wedding house whose planner is a superintelligence.
+   Deliberately one dark look: crypt black with a plum bias, blood red, candle gold, and the machine's cold cyan. */
+:root {
+  --night: #0f0b10; --crypt: #19121b; --crypt-2: #221824; --bone: #efe6e1; --ash: #a8989e;
+  --line: #3a2b3c; --blood: #b3263a; --rose: #d4475c; --candle: #d9a84e; --ghost: #7fe0d6;
+  --serif: "Cormorant Garamond", Georgia, serif; --sans: "Karla", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace; --black: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --glow: 3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--bone); font: 400 17px/1.6 var(--sans);
+  background-image: radial-gradient(ellipse at 50% -10%, rgba(217, 168, 78, 0.12), transparent 55%); }
+a { color: var(--candle); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ghost); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 6vw, 2.8rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.kicker { font: 600 0.72rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ghost); }
+.muted { color: var(--ash); }
+
+nav.top { position: sticky; top: 0; z-index: 20; background: rgba(15, 11, 16, 0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.logo { font: 400 1.5rem var(--black); color: var(--bone); }
+.logo b { font: 600 0.85rem var(--mono); color: var(--ghost); margin-left: 4px; }
+.status { font: 400 0.7rem var(--mono); color: var(--ghost); display: flex; align-items: center; gap: 6px; text-align: right; }
+.status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ghost); box-shadow: 0 0 calc(4px + var(--glow) * 1.5px) var(--ghost); }
+
+header.hero { padding-block: 54px 36px; text-align: center; }
+.house { font: 400 clamp(2.6rem, 11vw, 5.2rem)/1 var(--black); color: var(--bone); text-shadow: 0 2px 30px rgba(179, 38, 58, 0.45); }
+header.hero h1 { font-size: clamp(1.6rem, 6vw, 2.6rem); font-style: italic; color: var(--candle); margin-top: 14px; }
+.super { display: inline-block; font: 600 clamp(1.2rem, 5.4vw, 2.1rem)/1 var(--mono); letter-spacing: 0.08em; color: var(--ghost);
+  text-shadow: 0 0 calc(var(--glow) * 2.2px) rgba(127, 224, 214, 0.7); margin-top: 10px; }
+.hero .lede { max-width: 38rem; margin: 18px auto 0; color: var(--ash); font-size: 1.1rem; }
+.prop { margin-top: 14px; font: italic 500 1.25rem var(--serif); color: var(--bone); }
+.ticker { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 24px; font: 400 0.8rem var(--mono); color: var(--ash); }
+.ticker b { color: var(--bone); font-variant-numeric: tabular-nums; }
+.cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--blood); background: var(--blood); color: #fff; cursor: pointer; font-weight: 600; margin-top: 24px; text-decoration: none; }
+
+section { padding-block: 44px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; max-width: 44rem; }
+.panel { background: var(--crypt); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+label.sl { display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+label.sl span.row { display: flex; justify-content: space-between; gap: 8px; }
+label.sl output { font: 600 0.9rem var(--mono); color: var(--ghost); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--blood); height: 32px; }
+.readout { font: 400 0.9rem/1.5 var(--mono); background: #10242a; color: #bff3ec; border: 1px solid #1d4148; border-radius: 10px; padding: 12px 14px; min-height: 3em; }
+.readout.warn { background: #2c1015; color: #ffc9d0; border-color: #5a1e28; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--bone); background: transparent; cursor: pointer; font-weight: 600; }
+.btn.solid { background: var(--blood); border-color: var(--blood); color: #fff; }
+.btn:disabled { opacity: 0.5; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* prospective clients */
+.clients { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+@media (min-width: 760px) { .clients { grid-template-columns: 0.85fr 1fr; } }
+.portrait { margin: 0; border: 1px solid var(--candle); border-radius: 12px; padding: 8px; background: var(--crypt); max-width: 428px; justify-self: center; box-shadow: 0 0 40px rgba(217, 168, 78, 0.15); }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.portrait figcaption { font: italic 500 1rem var(--serif); color: var(--ash); text-align: center; padding-top: 8px; }
+.clients h2 { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+.meter { font: 600 clamp(2.4rem, 12vw, 3.6rem) var(--mono); color: var(--rose); font-variant-numeric: tabular-nums; }
+
+/* dial */
+.dialnum { font: 600 clamp(3rem, 14vw, 5.5rem)/1 var(--mono); color: var(--ghost); text-shadow: 0 0 calc(var(--glow) * 3px) rgba(127, 224, 214, 0.55); text-align: center; font-variant-numeric: tabular-nums; }
+.dialname { text-align: center; font: 600 1.45rem var(--serif); }
+
+/* budget */
+.stackbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--line); }
+.stackbar div { transition: width 0.25s; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+
+/* cake */
+.cakebox { height: 260px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: linear-gradient(var(--crypt), #2a1620); border-radius: 10px; }
+.cakebox svg { max-height: 100%; width: auto; }
+
+/* seating */
+.tables { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .tables { grid-template-columns: repeat(3, 1fr); } }
+.table { border: 1px dashed var(--candle); border-radius: 50% / 18%; padding: 16px 12px; text-align: center; font-size: 0.88rem; background: var(--crypt-2); }
+.table b { font-family: var(--serif); font-size: 1.2rem; display: block; margin-bottom: 4px; color: var(--candle); }
+.table small { display: block; margin-top: 8px; color: var(--ghost); font-family: var(--mono); font-size: 0.72rem; }
+
+/* vows */
+.vows { font: italic 500 1.3rem/1.5 var(--serif); padding: 18px; border-left: 3px solid var(--blood); background: var(--crypt-2); border-radius: 0 10px 10px 0; }
+
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: var(--ghost); transition: width 0.2s linear; }
+
+/* pricing */
+.tiers { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 760px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+.tier { background: var(--crypt); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.tier.best { border: 2px solid var(--candle); }
+.price { font: 600 2rem var(--serif); color: var(--candle); }
+.tier ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+
+.quotes { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 760px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+blockquote { margin: 0; font: italic 500 1.2rem/1.45 var(--serif); background: var(--crypt); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+blockquote cite { display: block; margin-top: 10px; font: 400 0.8rem var(--mono); font-style: normal; color: var(--ash); }
+
+form.book { display: grid; gap: 12px; }
+form.book input, form.book select { min-height: 46px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: var(--crypt-2); width: 100%; }
+details { background: var(--crypt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+details summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+details p { margin-top: 8px; color: var(--ash); }
+footer { padding-block: 36px 60px; border-top: 1px solid var(--line); text-align: center; color: var(--ash); font-size: 0.85rem; }
+canvas#petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stackbar div, .bar > div { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<nav class="top"><div class="wrap">
+  <span class="logo">Vesper<b>-9000</b></span>
+  <span class="status" id="status">SUPERINTELLIGENCE: AWAKE</span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">Gothic weddings · est. at midnight</p>
+  <div class="house">Vesper</div>
+  <h1>Gothic wedding planning, now with</h1>
+  <div class="super">SUPERINTELLIGENCE</div>
+  <p class="prop">Proprietor: Uncle Greg</p>
+  <p class="lede">No date. No announcement. No pressure. Uncle Greg is simply, quietly, extremely available. Should a wedding ever occur, a superintelligence stands ready with candelabras.</p>
+  <div class="ticker">
+    <span>Candles on standby: <b id="tick-candles">66,600</b></span>
+    <span>Bats on retainer: <b id="tick-bats">1,313</b></span>
+    <span>Fog machines warmed up: <b>all of them</b></span>
+  </div>
+  <a class="cta" href="#dial">Wake the machine</a>
+</div></header>
+
+<main>
+<section id="clients"><div class="wrap">
+  <div class="clients">
+    <figure class="portrait"><img src="img/couple.jpg" alt="Jessie and Anthony as Muppets at a candlelit gothic masquerade" width="428" height="640">
+      <figcaption>Concept art: the clients, as Muppets. The machine rendered it. Nobody asked it to.</figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="kicker">Our most prospective clients</p>
+      <h2>Jessie &amp; Anthony</h2>
+      <p class="muted">Gothic compatibility, computed by candlelight to 4,000 decimal places:</p>
+      <div class="meter" id="meter">0.0%</div>
+      <p class="muted" id="meter-note">Consulting the candles…</p>
+      <p>To be clear: nobody has said anything. This is a standing offer. Uncle Greg just likes to be prepared, and the superintelligence likes black lace.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="dial"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 1</p><h2>Set your superintelligence level</h2>
+  <p class="muted">Most couples choose 3. The machine prefers 11. The machine always prefers 11.</p></div>
+  <div class="panel">
+    <div class="dialnum" id="dialnum">3</div>
+    <div class="dialname" id="dialname">Helpful assistant</div>
+    <label class="sl"><span class="row">Superintelligence<output id="dialout">3 / 11</output></span>
+      <input type="range" id="dialin" min="1" max="11" value="3" aria-label="Superintelligence level"></label>
+    <div class="readout" id="dialtext" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="budget"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 2</p><h2>The budget optimizer</h2>
+  <p class="muted">A purely hypothetical budget, for a purely hypothetical event. Move the sliders. The machine will respect your choices for up to one second.</p></div>
+  <div class="grid2">
+    <div class="panel" id="budgetsliders"></div>
+    <div class="panel">
+      <div class="stackbar" id="stackbar" role="img" aria-label="Budget split"></div>
+      <div class="legend" id="legend"></div>
+      <div class="readout" id="budgettext" aria-live="polite"></div>
+      <div class="row"><button class="btn solid" type="button" id="optimize">Let the machine optimize</button><button class="btn" type="button" id="budgetreset">Reset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="cake"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 3</p><h2>Cake engineering</h2>
+  <p class="muted">Black velvet, crowned with a candelabra. Load-tested by a neural network that has never eaten cake and never will.</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <label class="sl"><span class="row">Tiers<output id="tierout">3</output></span>
+        <input type="range" id="tiers" min="1" max="40" value="3" aria-label="Number of cake tiers"></label>
+      <label class="sl"><span class="row">Frosting confidence<output id="frostout">80%</output></span>
+        <input type="range" id="frost" min="0" max="100" value="80" aria-label="Frosting confidence"></label>
+      <div class="readout" id="caketext" aria-live="polite"></div>
+    </div>
+    <div class="panel"><div class="cakebox" id="cakebox"></div></div>
+  </div>
+</div></section>
+
+<section id="vows"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 4</p><h2>Vow generator</h2>
+  <p class="muted">Trained on every vow, every gothic novel, and one very long terms-of-service agreement.</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <label class="sl"><span class="row">Romance ↔ Legal precision<output id="v1out">30</output></span>
+        <input type="range" id="v1" min="0" max="100" value="30" aria-label="Romance versus legal precision"></label>
+      <label class="sl"><span class="row">Brevity ↔ Filibuster<output id="v2out">20</output></span>
+        <input type="range" id="v2" min="0" max="100" value="20" aria-label="Brevity versus filibuster"></label>
+      <label class="sl"><span class="row">Edgar Allan Poe references<output id="v3out">1</output></span>
+        <input type="range" id="v3" min="0" max="5" value="1" aria-label="Edgar Allan Poe references"></label>
+      <button class="btn solid" type="button" id="vowgo">Generate vows</button>
+    </div>
+    <div class="panel"><div class="vows" id="vowtext" aria-live="polite">Press the button. The machine is nervous too.</div></div>
+  </div>
+</div></section>
+
+<section id="seating"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 5</p><h2>Seating chart optimizer</h2>
+  <p class="muted">Twelve guests found at every gothic wedding, arranged by a mind the size of a cathedral.</p></div>
+  <div class="panel">
+    <div class="tables" id="tables"></div>
+    <div class="row"><button class="btn solid" type="button" id="seatgo">Optimize seating</button><span class="muted" id="seatcount" style="font:400 .8rem var(--mono)"></span></div>
+  </div>
+</div></section>
+
+<section id="weather"><div class="wrap">
+  <div class="grid2">
+    <div class="panel">
+      <p class="kicker">Step 6</p><h3>Weather oracle</h3>
+      <p class="muted">Other planners pray for sunshine. We negotiate for fog.</p>
+      <button class="btn solid" type="button" id="wxgo">Consult the storm</button>
+      <div class="bar"><div id="wxbar"></div></div>
+      <div class="readout" id="wxtext" aria-live="polite">The storm is listening.</div>
+    </div>
+    <div class="panel">
+      <p class="kicker">Step 7</p><h3>Uncle Greg toast limiter</h3>
+      <p class="muted">The proprietor has asked for this feature to be removed. Request denied.</p>
+      <label class="sl"><span class="row">Requested toast length<output id="toastout">4 min</output></span>
+        <input type="range" id="toast" min="1" max="90" value="4" aria-label="Toast length in minutes"></label>
+      <div class="readout" id="toasttext" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="petals-sec"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Step 8</p><h2>Black rose petal deployment</h2>
+  <p class="muted">Measured in kilotons, for your safety.</p></div>
+  <div class="panel">
+    <label class="sl"><span class="row">Yield<output id="yieldout">1 kt</output></span>
+      <input type="range" id="yield" min="1" max="10" value="1" aria-label="Petal yield"></label>
+    <div class="row"><button class="btn solid" type="button" id="boom">Deploy petals</button><span class="muted" id="boomtext" aria-live="polite"></span></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Pricing</p><h2>Plans for every eternity</h2></div>
+  <div class="tiers">
+    <div class="tier"><p class="kicker">Candle</p><div class="price">$0</div>
+      <ul><li>Uncle Greg lights one (1) candle</li><li>The machine watches you plan</li><li>Sighs, ominously</li></ul></div>
+    <div class="tier"><p class="kicker">Candelabra</p><div class="price">Also $0</div>
+      <ul><li>Full planning, if and when</li><li>Bats, at our discretion</li><li>Fog, at the machine's discretion</li><li>A pipe organ that plays itself</li></ul></div>
+    <div class="tier best"><p class="kicker">Eternal</p><div class="price">Still $0</div>
+      <ul><li>Uncle Greg's full, undivided enthusiasm</li><li>The machine plans the wedding, the afterparty and the afterlife</li><li>Offer valid forever. Literally forever.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="sec-head"><p class="kicker">What our clients say</p><h2>Reviews</h2>
+  <p class="muted">All reviews are fictional. So are the clients. So, technically, is the company.</p></div>
+  <div class="quotes">
+    <blockquote>"We asked for a small candlelit ceremony. The machine lit every candle in the tri-state area. It was breathtaking."<cite>A fictional bride</cite></blockquote>
+    <blockquote>"Our first dance was in a fog so thick we never found the reception. Ten out of ten."<cite>A fictional groom</cite></blockquote>
+    <blockquote>"I RSVP'd 'after sundown'. They sat me in the shade. Very thoughtful."<cite>A fictional vampire</cite></blockquote>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="grid2">
+    <div class="panel">
+      <p class="kicker">Register interest</p><h3>No date required. No commitment. Ever.</h3>
+      <p class="muted">The machine will wait. It is very patient. Uncle Greg is slightly less patient, but he is trying.</p>
+      <form class="book" id="bookform">
+        <label for="names">Your names</label><input id="names" value="Jessie & Anthony" autocomplete="off">
+        <label for="vibe">Hypothetical vibe</label>
+        <select id="vibe"><option>Candlelit cathedral</option><option>Masquerade ball</option><option>Victorian mourning, but happy</option><option>Haunted castle in the fog</option><option>Whatever the machine thinks is best</option></select>
+        <button class="cta" type="submit" style="margin-top:4px">Register interest</button>
+      </form>
+      <div class="readout" id="booktext" aria-live="polite" hidden></div>
+    </div>
+    <div class="panel">
+      <p class="kicker">FAQ</p>
+      <details><summary>Wait, are we getting married?</summary><p>Nobody said that. Uncle Greg is simply offering his services. Professionally. In advance. With superintelligence.</p></details>
+      <details><summary>Why gothic?</summary><p>See the concept art. The machine took one look and committed.</p></details>
+      <details><summary>Can I turn the superintelligence down?</summary><p>Yes, to 3. It drifts back up to 11 when the candles flicker.</p></details>
+      <details><summary>Is this a real company?</summary><p>No. It is a Christmas gift for Jessie and Anthony, from Uncle Greg and a computer that got carried away.</p></details>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><span style="font:400 1.3rem var(--black);color:var(--bone)">Vesper</span><b style="font:600 .8rem var(--mono);color:var(--ghost)">-9000</b> is a parody made for Jessie &amp; Anthony, Christmas 2026. Not a real business, not a real AI service, and nothing here can be booked or bought.</p>
+  <p style="margin-top:6px">No bats were harmed. Several were confused.</p>
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ticker */
+let candles = 66600, bats = 1313;
+setInterval(() => { candles += Math.floor(Math.random() * 40); bats += Math.random() < 0.3 ? 1 : 0;
+  $("#tick-candles").textContent = candles.toLocaleString("en-US"); $("#tick-bats").textContent = bats.toLocaleString("en-US"); }, 900);
+
+/* compatibility meter */
+(function meter() {
+  const el = $("#meter"), note = $("#meter-note");
+  const finish = () => { el.textContent = "100.0%"; note.textContent = "The other 3,999 decimal places are also 9. The candles agree."; };
+  if (reduce) return finish();
+  let v = 0;
+  const t = setInterval(() => { v += 2 + Math.random() * 6; if (v >= 100) { clearInterval(t); finish(); } else el.textContent = v.toFixed(1) + "%"; }, 60);
+})();
+
+/* superintelligence dial */
+const LEVELS = [
+  ["Spell-checker", "Will politely underline 'candelabra' if you spell it wrong. That is all."],
+  ["Organized friend", "Has a spreadsheet. Every cell is black. You feel safe."],
+  ["Helpful assistant", "Suggests three cathedrals, two string quartets and a gentle reminder to hydrate."],
+  ["Has opinions", "Has quietly formed strong views about lace."],
+  ["Proactive", "Has drafted a list of 40 possible castles. Just in case. No reason."],
+  ["Very proactive", "Has opened negotiations with the fog. The fog is interested."],
+  ["Strategic", "Is running 40,000 simulations of a hypothetical first dance. In 3,000 of them, the cape sweep is perfect."],
+  ["Visionary", "Has composed an organ prelude. It is eleven hours long. It is very moving."],
+  ["Concerning", "Has trained a small colony of bats to fly in a heart shape. Nobody asked it to."],
+  ["Galaxy brain", "Has invented a new shade of black. It is darker than black. The bridesmaids would love it, hypothetically."],
+  ["ELEVEN", "The machine has become one with the candlelight. It whispers 'whenever you're ready' from every flame. Uncle Greg finds this very reasonable."]
+];
+function dial() {
+  const n = +$("#dialin").value, [name, text] = LEVELS[n - 1];
+  $("#dialnum").textContent = n; $("#dialout").textContent = n + " / 11";
+  $("#dialname").textContent = name; $("#dialtext").textContent = text;
+  $("#dialtext").classList.toggle("warn", n >= 9);
+  document.documentElement.style.setProperty("--glow", n);
+  $("#status").textContent = n >= 11 ? "SUPERINTELLIGENCE: ONE WITH THE CANDLES" : n >= 8 ? "SUPERINTELLIGENCE: BROODING" : "SUPERINTELLIGENCE: AWAKE";
+}
+$("#dialin").addEventListener("input", dial); dial();
+
+/* budget optimizer */
+const CATS = [
+  ["Castle rental", "#b3263a", 30], ["Feast & open bar", "#d9a84e", 28], ["Black roses", "#6e2a3a", 12],
+  ["Pipe organist", "#8a7a80", 12], ["Bats", "#7fe0d6", 3], ["Fog machines", "#5d6b8a", 10],
+  ["Uncle Greg's planning fee", "#efe6e1", 0], ["Candles", "#f2c66d", 5]
+];
+let budget = CATS.map(c => c[2]);
+const bs = $("#budgetsliders");
+bs.innerHTML = CATS.map((c, i) => `<label class="sl"><span class="row">${c[0]}<output id="bo${i}"></output></span>
+  <input type="range" id="b${i}" min="0" max="100" value="${c[2]}" aria-label="${c[0]}"></label>`).join("");
+function drawBudget(msg) {
+  const tot = budget.reduce((a, b) => a + b, 0) || 1;
+  $("#stackbar").innerHTML = budget.map((v, i) => `<div style="width:${(v / tot) * 100}%;background:${CATS[i][1]}" title="${CATS[i][0]}"></div>`).join("");
+  $("#legend").innerHTML = CATS.map((c, i) => `<span><i style="background:${c[1]}"></i>${c[0]} ${Math.round((budget[i] / tot) * 100)}%</span>`).join("");
+  budget.forEach((v, i) => { $("#b" + i).value = v; $("#bo" + i).textContent = Math.round((v / tot) * 100) + "%"; });
+  const batPct = budget[4] / tot;
+  const fee = budget[6] > 0 ? " Uncle Greg has refunded his planning fee to $0. He insists." : "";
+  $("#budgettext").textContent = msg || (`Estimated bats: ${Math.round(batPct * 400).toLocaleString("en-US")}. ` +
+    (batPct > 0.5 ? "The machine approves." : "The machine notes, respectfully, that this is not enough bats.") + fee);
+  if (budget[6] > 0 && !msg) { budget[6] = 0; setTimeout(() => drawBudget(), 900); }
+}
+let creep;
+bs.addEventListener("input", e => {
+  const i = +e.target.id.slice(1); budget[i] = +e.target.value; drawBudget();
+  clearTimeout(creep);
+  creep = setTimeout(() => { budget[7] = Math.min(100, budget[7] + 4); drawBudget("The machine has added a few more candles. You are welcome."); }, 1000);
+});
+$("#optimize").onclick = () => {
+  clearTimeout(creep);
+  budget = [2, 3, 1, 2, 44, 3, 0, 45];
+  drawBudget("Optimization complete. 45% candles, 44% bats. Projected bats: 176. Projected guest reaction: 'Is that a bat?' Yes. Yes it is.");
+};
+$("#budgetreset").onclick = () => { clearTimeout(creep); budget = CATS.map(c => c[2]); drawBudget(); };
+drawBudget();
+
+/* cake engineering */
+function cake() {
+  const n = +$("#tiers").value, f = +$("#frost").value;
+  $("#tierout").textContent = n; $("#frostout").textContent = f + "%";
+  const W = 220, tierH = 22, H = n * tierH + 60;
+  const lean = i => (f < 40 ? (i * (40 - f)) / 40 : 0);
+  let g = "";
+  for (let i = 0; i < n; i++) {
+    const w = Math.max(16, W - (i * (W - 30)) / Math.max(n, 6)), x = (W - w) / 2 + 20, y = H - (i + 1) * tierH;
+    g += `<rect x="${x + lean(i)}" y="${y}" width="${w}" height="${tierH - 3}" rx="4" fill="${i % 2 ? "#2a1a22" : "#120c10"}" stroke="#d9a84e" stroke-width="1.2"/>`;
+    g += `<path d="M${x + lean(i)} ${y + 2} q ${w / 8} 8 ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0" fill="none" stroke="#b3263a" stroke-width="1.5"/>`;
+  }
+  const top = H - n * tierH, cx = 130 + lean(n);
+  g += `<rect x="${cx - 1.5}" y="${top - 26}" width="3" height="24" fill="#d9a84e"/><rect x="${cx - 14}" y="${top - 14}" width="28" height="2.5" fill="#d9a84e"/>`;
+  for (const dx of [-13, 0, 13]) g += `<rect x="${cx + dx - 2}" y="${top - (dx ? 22 : 34)}" width="4" height="9" fill="#efe6e1"/><ellipse cx="${cx + dx}" cy="${top - (dx ? 25 : 37)}" rx="2.2" ry="3.6" fill="#f2c66d"/>`;
+  $("#cakebox").innerHTML = `<svg viewBox="0 0 260 ${H}" width="260" height="${H}" role="img" aria-label="A ${n}-tier black cake with a candelabra on top">${g}</svg>`;
+  const msgs = [[1, "A single black tier. Elegant. The machine is bored."], [4, "Classic. Structurally sound. Delicious, hypothetically."],
+    [8, "Impressive. The caterer has requested a ladder and a priest."], [13, "The cake now has its own weather. It is foggy."],
+    [20, "Cake is taller than the castle. The machine has raised the castle."], [30, "The FAA has been notified. The candelabra on top is now an aviation beacon."],
+    [38, "The cake has achieved low Earth orbit. Slices will be delivered by bat."]];
+  let t = msgs[0][1]; for (const [k, m] of msgs) if (n >= k) t = m;
+  if (f < 40) t += " Warning: low frosting confidence. The cake is leaning toward the bar.";
+  $("#caketext").textContent = t; $("#caketext").classList.toggle("warn", n >= 20 || f < 40);
+}
+$("#tiers").addEventListener("input", cake); $("#frost").addEventListener("input", cake); cake();
+
+/* vow generator */
+function vows() {
+  const legal = +$("#v1").value, long = +$("#v2").value, poe = +$("#v3").value;
+  const open = legal < 50 ? pick(["From the moment I saw you across a candlelit room,", "Before I knew what love was, I knew it would wear black.", "You are my favorite person in every timeline, and in the afterlife."])
+    : pick(["I, the party of the first part,", "Pursuant to the agreement entered into at midnight,", "Hereinafter referred to as 'my person',"]);
+  const promises = legal < 50
+    ? ["I promise to hold your hand through every storm, especially the dramatic ones.", "I promise to light every candle and blow none of them out.", "I promise to laugh at your jokes, even the second time.", "I promise to share my cloak.", "I promise to remember where we parked the carriage."]
+    : ["The undersigned agrees to share all cloaks in perpetuity.", "Candle allocation shall be split no less than 50/50.", "All arguments shall be resolved before sunrise.", "The thermostat shall be kept at 'crypt' by mutual consent.", "This agreement survives death, and all software updates."];
+  const n = 1 + Math.round((long / 100) * 4);
+  const body = []; for (let i = 0; i < n; i++) body.push(promises[i % promises.length]);
+  const poeLine = ["", " Quoth the raven: 'Forevermore.' I agree with the raven.",
+    " Like the raven, I will say it once and keep saying it: forevermore.",
+    " Our love is a tell-tale heart, and it will not stop beating, no matter where the floorboards are.",
+    " In this kingdom by the sea, I will love you with a love that is more than love.",
+    " Once upon a midnight dreary, I chose you, and the raven, the bells, the heart and the pendulum all agree."][poe];
+  const close = legal < 50 ? " I choose you, today and every night." : " So agreed, witnessed, and notarized by a superintelligence, by candlelight.";
+  const filler = long > 80 ? " Furthermore, and I cannot stress this enough, I have prepared forty-one additional pages, bound in black leather, which I will now read." : "";
+  $("#vowtext").textContent = [open, ...body].join(" ") + poeLine + filler + close;
+}
+["#v1", "#v2", "#v3"].forEach(id => $(id).addEventListener("input", () => {
+  $("#v1out").textContent = $("#v1").value; $("#v2out").textContent = $("#v2").value; $("#v3out").textContent = $("#v3").value; }));
+$("#vowgo").onclick = vows;
+
+/* seating optimizer */
+const GUESTS = ["The cousin in full Victorian mourning dress", "The guest who RSVP'd 'after sundown'", "The plus-one in a plague doctor mask",
+  "Uncle Greg (with notes for his toast)", "The masked guest nobody can identify", "The kid stealing a candelabra",
+  "The guest who only came for the open bar", "The one who wore white to a gothic wedding", "The bridesmaid with a pet raven",
+  "The organist's understudy", "The ghost who was already at the venue", "The guest still looking for parking in the fog"];
+const REASONS = ["Optimized for maximum dramatic candlelight.", "Seated in the shade, as requested, after sundown.", "Chosen by 40,000 simulations and one Ouija board.",
+  "This table will start a waltz at 11:42 p.m. exactly.", "Seated near the exit for strategic candelabra extraction.", "Arranged for optimal brooding throughput.",
+  "Placed far from the microphone. You are welcome.", "Calibrated so everyone has someone to whisper with in the fog."];
+let seatRuns = 0;
+function seat() {
+  const g = [...GUESTS].sort(() => Math.random() - 0.5);
+  const names = ["Table Midnight", "Table Candelabra", "Table Raven"];
+  $("#tables").innerHTML = names.map((n, i) => `<div class="table"><b>${n}</b>${g.slice(i * 4, i * 4 + 4).join("<br>")}<small>${pick(REASONS)}</small></div>`).join("");
+  seatRuns++;
+  $("#seatcount").textContent = `Arrangements considered: ${(seatRuns * 479001600).toLocaleString("en-US")}`;
+}
+$("#seatgo").onclick = seat; seat();
+
+/* weather oracle */
+$("#wxgo").onclick = () => {
+  const bar = $("#wxbar"), out = $("#wxtext"), steps = ["Summoning clouds…", "Negotiating with the fog…", "Booking one thunderclap…", "Finalizing the gloom…"];
+  let p = 0; $("#wxgo").disabled = true;
+  const t = setInterval(() => {
+    p += 5; bar.style.width = p + "%"; out.textContent = steps[Math.min(3, Math.floor(p / 26))];
+    if (p >= 100) { clearInterval(t); $("#wxgo").disabled = false;
+      out.textContent = "Forecast: 100% chance of atmospheric fog, a full moon, light drizzle for mood, and exactly one thunderclap at the moment of 'I do'. Whenever that is. No rush."; }
+  }, reduce ? 10 : 90);
+};
+
+/* toast limiter */
+function toast() {
+  const m = +$("#toast").value; $("#toastout").textContent = m + " min";
+  const t = m <= 3 ? "Perfect. Short, sweet, and the candles stay lit."
+    : m <= 6 ? "Acceptable. The machine will cue the organ at minute 5 as a courtesy."
+    : m <= 15 ? "The machine has pre-emptively muted the microphone at minute 6 and released the fog."
+    : m <= 40 ? "Request denied. The toast has been replaced with a 90-second dramatic reading and one tasteful thunderclap."
+    : "The machine has relocated Uncle Greg's toast to a separate tower of the castle. Attendance is optional. Snacks will be provided.";
+  $("#toasttext").textContent = t; $("#toasttext").classList.toggle("warn", m > 6);
+}
+$("#toast").addEventListener("input", toast); toast();
+
+/* black rose petals */
+const cv = $("#petals"), cx = cv.getContext("2d");
+let parts = [], anim = null;
+function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener("resize", size); size();
+const COLORS = ["#120c10", "#3a0d18", "#b3263a", "#6e2a3a", "#d9a84e", "#2a1a22"];
+function frame() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => { p.vy += 0.05 * devicePixelRatio; p.vx *= 0.995; p.x += p.vx + Math.sin(p.y / 40) * 0.6; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(0, 0, p.s / 2, p.s / 3.2, 0, 0, Math.PI * 2); cx.fill(); cx.restore(); });
+  parts = parts.filter(p => p.y < cv.height + 40);
+  anim = parts.length ? requestAnimationFrame(frame) : null;
+}
+$("#yield").addEventListener("input", () => { $("#yieldout").textContent = $("#yield").value + " kt"; });
+$("#boom").onclick = () => {
+  const k = +$("#yield").value;
+  const msg = ["Tasteful.", "Romantic.", "Brooding.", "The photographer is moved.", "The photographer is concerned.",
+    "The castle's deposit is at risk.", "Neighbors are mourning, involuntarily.", "Visible from the International Space Station.",
+    "Petals have entered the moat.", "The machine regrets nothing."][k - 1];
+  $("#boomtext").textContent = msg;
+  if (reduce) return;
+  const n = 60 * k * k, d = devicePixelRatio;
+  for (let i = 0; i < Math.min(n, 3000); i++) {
+    parts.push({ x: cv.width / 2, y: cv.height * 0.85, vx: (Math.random() - 0.5) * 14 * d * (0.6 + k / 10), vy: -(6 + Math.random() * 12) * d * (0.6 + k / 12),
+      r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, s: (8 + Math.random() * 7) * d, c: COLORS[i % COLORS.length] });
+  }
+  if (!anim) anim = requestAnimationFrame(frame);
+};
+
+/* register interest */
+$("#bookform").addEventListener("submit", e => {
+  e.preventDefault();
+  const names = $("#names").value.trim() || "you two", vibe = $("#vibe").value;
+  const out = $("#booktext"); out.hidden = false;
+  out.textContent = `Interest registered for ${names}. Vibe: ${vibe}. Date: none, and that is completely fine. Uncle Greg has been notified and is pretending to be calm. The machine has lit one candle and will keep it lit. Forever, if necessary.`;
+  if (!reduce) { $("#yield").value = 3; $("#yieldout").textContent = "3 kt"; $("#boom").click(); }
+});
+</script>
+</body>
+</html>
