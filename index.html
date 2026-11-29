@@ -128,6 +128,11 @@ details p { margin-top: 8px; color: var(--ash); }
 footer { padding-block: 36px 60px; border-top: 1px solid var(--line); text-align: center; color: var(--ash); font-size: 0.85rem; }
 canvas#petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stackbar div, .bar > div { transition: none; } }
+.haunt { font-size: 30px; line-height: 1; text-decoration: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 1px dashed var(--line); opacity: .55; transition: opacity .2s, transform .2s; }
+.haunt:hover, .haunt:focus-visible { opacity: 1; transform: translateY(-3px) rotate(-8deg); }
+.haunt:focus-visible { outline: 3px solid var(--ghost); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .haunt { transition: none; } }
+footer .haunt { margin: 18px auto 0; }
 </style>
 </head>
 <body>
@@ -314,6 +319,7 @@ canvas#petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 <footer><div class="wrap">
   <p><span style="font:400 1.3rem var(--black);color:var(--bone)">Vesper</span><b style="font:600 .8rem var(--mono);color:var(--ghost)">-9000</b> is a parody made for Jessie &amp; Anthony, Christmas 2026. Not a real business, not a real AI service, and nothing here can be booked or bought.</p>
   <p style="margin-top:6px">No bats were harmed. Several were confused.</p>
+  <a class="haunt" href="haunt.html" aria-label="Under construction: a page from beyond" title="Something is under construction...">&#x1F47B;</a>
 </div></footer>
 
 <script>
